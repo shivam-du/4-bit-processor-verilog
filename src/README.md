@@ -1,12 +1,13 @@
-# RTL Source Files
+# Processor RTL
 
-This folder contains Verilog RTL modules for the processor design.
+Start with [processor_4bit.v](processor_4bit.v) and follow the PC through fetch, decode, operand selection and ALU write-back. HLT disables the PC and register writes.
 
-Modules:
-- Program Counter
-- Instruction Memory
-- Instruction Decoder
-- Control Unit
-- Register File
-- ALU
-- Top Processor Module
+- [alu](alu.v)
+- [control unit](control_unit.v)
+- [instruction decoder](instruction_decoder.v)
+- [instruction memory](instruction_memory.v)
+- [processor 4bit](processor_4bit.v)
+- [program counter](program_counter.v)
+- [register file](register_file.v)
+
+[Back to project](../README.md)
