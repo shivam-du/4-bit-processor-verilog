@@ -18,7 +18,7 @@ always @(*) begin
         4'd4: instruction = 8'b1111_0000; // HLT
 
         default:
-            instruction = 8'b0000_0000;   // NOP
+            instruction = 8'b1001_0000;   // NOP (reserved opcode, no write, PC advances)
 
     endcase
 
