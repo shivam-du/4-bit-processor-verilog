@@ -18,7 +18,7 @@ The [system testbench](testbench/processor_4bit_tb.v) preloads R0–R3 with 5, 2
 | 3 | 0x60 | INC R0 | 5 |
 | 4 | 0xF0 | HLT | 5, with PC held at 4 |
 
-The [control unit](src/control_unit.v) also supports AND, OR, XOR, DEC and NOT. Unused ROM addresses return 0x00, which decodes as ADD R0, R0.
+The [control unit](src/control_unit.v) also supports AND, OR, XOR, DEC and NOT. Unused addresses return 0x90, a reserved opcode that disables write-back and advances the PC.
 
 ## Run the simulation
 
@@ -29,8 +29,10 @@ iverilog -g2012 -s processor_4bit_tb -o cpu.vvp src/*.v testbench/processor_4bit
 vvp cpu.vvp
 ```
 
-The bench finishes without an automatic verdict. In Vivado, select **processor_4bit_tb** as the simulation top and inspect `DUT.pc`, `DUT.instruction` and `DUT.RF.registers[0]` after each edge. The [saved waveform](images/processor_waveform.png) provides a reference.
+The self-checking bench verifies each write-back, holds HLT for several cycles, checks the source registers and restarts without preloading. It prints PASS on success and stops with a fatal error on mismatch or timeout.
 
-The processor exposes only clock and reset. The preload is simulation-only. Hardware evaluation would require observable outputs and a way to initialize operands.
+The top level exposes **pc**, **rd_data** (the current destination register value) and **halted**. The demo ROM selects R0 throughout. Its simulation-only preload produces R0 = 5 at halt. A cold start clears all registers and reaches R0 = 1 instead.
+
+The [saved waveform](images/processor_waveform.png) and report document the earlier design revision. Synthesis results for this revision have not been measured.
 
 [Shivam Chaurasiya](https://github.com/shivam-du) · [MIT license](LICENSE)
