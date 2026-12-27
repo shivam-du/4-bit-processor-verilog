@@ -3,15 +3,18 @@
 module processor_4bit(
 
     input clk,
-    input reset
+    input reset,
+    output wire [3:0] pc,
+    output wire [3:0] rd_data,
+    output wire halted
 
 );
 
 // Internal Wires
 
 // Program Counter
-wire [3:0] pc;
 wire pc_enable;
+assign halted = ~pc_enable;
 
 // Instruction Fetch
 wire [7:0] instruction;
@@ -28,6 +31,8 @@ wire reg_write;
 // Register File Signals
 wire [3:0] read_data1;
 wire [3:0] read_data2;
+// Current destination register read port. HLT in the demo selects R0.
+assign rd_data = read_data1;
 
 // ALU Signals
 wire [3:0] alu_result;
